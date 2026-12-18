@@ -8,7 +8,7 @@
 <title>월드비전 전북 연말 포토카드</title>
 <meta name="claude:search" content="연말 인사용 포토부스. 사진 3장을 찍거나 골라, 손그림 별 테두리와 올리브색 캔버스 바탕의 세로 필름 스트립으로 합쳐 줍니다. 필기체 제목과 날짜, 짧은 인사말이 들어가는 인생네컷 스타일 연하장입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Barlow+Condensed:wght@400;500&family=Noto+Sans+KR:wght@300;400;700&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Barlow+Condensed:ital,wght@0,400;0,500;1,500&family=Noto+Sans+KR:wght@300;400;700&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* ===== 색 바꾸기: 여기만 고치면 됩니다 ===== */
 :root{--cream:#f3e6c8;--olive:#5b682b;--olive2:#4a5622;--ink:#2b2118;--muted:#7a6a52;--line:#d8c7a1}
@@ -171,6 +171,8 @@ function handStar(x,cx,cy,R){
 }
 
 async function finish(){
+  // 카드에 쓰는 글꼴을 모두 먼저 불러오기
+  try{await Promise.race([Promise.all(["130px 'Great Vibes'","500 54px 'Barlow Condensed'","italic 500 54px 'Barlow Condensed'","300 38px 'Noto Sans KR'"].map(f=>document.fonts.load(f,'Merry 2026 가나다'))),wait(4000)])}catch(e){}
   await document.fonts.ready;
   const cs=getComputedStyle(document.documentElement),v=n=>cs.getPropertyValue(n).trim();
   const c=document.createElement('canvas');c.width=W;c.height=H;
@@ -201,17 +203,17 @@ async function finish(){
   x.fillText($('title').value||' ',W/2,ty+150);
   const fit=(t,font,size,min)=>{let f=size;do{x.font=font.replace('#',f);f-=2}while(x.measureText(t).width>gw-110&&f>min)};
   x.font="500 54px 'Barlow Condensed'";
-  x.fillText(`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}`,W/2,ty+232);
+  x.fillText(`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}`,W/2,ty+262);
   // 영어 메시지
   fit($('en').value,"italic 500 #px 'Barlow Condensed'",54,30);
-  x.fillText($('en').value,W/2,ty+335);
+  x.fillText($('en').value,W/2,ty+352);
   // 얇은 구분선
-  x.fillStyle='rgba(246,236,212,.55)';x.fillRect(W/2-40,ty+372,80,2);x.fillStyle=cream;
+  x.fillStyle='rgba(246,236,212,.55)';x.fillRect(W/2-40,ty+388,80,2);x.fillStyle=cream;
   // 한글 인사말 + 보내는 이
   fit($('l1').value,"300 #px 'Noto Sans KR'",38,24);
-  x.fillText($('l1').value,W/2,ty+438);
+  x.fillText($('l1').value,W/2,ty+452);
   x.globalAlpha=.8;fit($('l2').value,"300 #px 'Noto Sans KR'",32,22);
-  x.fillText($('l2').value,W/2,ty+494);x.globalAlpha=1;
+  x.fillText($('l2').value,W/2,ty+506);x.globalAlpha=1;
   // 새 로고 (흰 글씨 버전)
   const lg=$('logo'),lw=380,lh=lw*lg.naturalHeight/lg.naturalWidth;
   x.drawImage(lg,(W-lw)/2,H-B-lh-70,lw,lh);
